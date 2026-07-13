@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium ToDo App - Vazifalaringizni professional darajada boshqaring">
+    <title>ToDo Pro — Premium Vazifa Boshqaruvchisi</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link rel="stylesheet" href="../Bootstrap5.3/css/bootstrap.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============ ANIMATED BACKGROUND ============ -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <!-- ============ MAIN APP CONTAINER ============ -->
+    <div class="app-container">
+        
+        <!-- ===== HEADER ===== -->
+        <header class="app-header" id="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon" id="logo-icon">
+                        <i class="bi bi-check2-all"></i>
+                    </div>
+                    <div>
+                        <h1 class="app-title">ToDo <span class="gradient-text">Pro</span></h1>
+                        <p class="app-subtitle" id="greeting-text">Bugun nimalar qilasiz?</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="stats-badge" id="stats-badge">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                        <span id="completed-count">0</span>/<span id="total-count">0</span>
+                    </div>
+                    <button class="btn-theme" id="btn-theme" title="Tema o'zgartirish">
+                        <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- ===== PROGRESS BAR ===== -->
+            <div class="progress-section">
+                <div class="progress-bar-custom">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+                <span class="progress-text" id="progress-text">0% bajarildi</span>
+            </div>
+        </header>
+
+        <!-- ===== ADD TASK SECTION ===== -->
+        <section class="add-task-section" id="add-task-section">
+            <form id="todo-form" class="todo-form">
+                <div class="input-group-custom">
+                    <div class="input-wrapper">
+                        <i class="bi bi-plus-circle input-icon"></i>
+                        <input 
+                            type="text" 
+                            id="todo-input" 
+                            class="todo-input" 
+                            placeholder="Yangi vazifa qo'shing..." 
+                            autocomplete="off"
+                            maxlength="120"
+                        >
+                        <span class="char-count" id="char-count">0/120</span>
+                    </div>
+                    <button type="submit" class="btn-add" id="btn-add">
+                        <i class="bi bi-arrow-up"></i>
+                    </button>
+                </div>
+                
+                <!-- ===== TASK OPTIONS ===== -->
+                <div class="task-options" id="task-options">
+                    <div class="option-group">
+                        <label class="option-label">Kategoriya</label>
+                        <div class="category-chips" id="category-chips">
+                            <button type="button" class="chip active" data-category="all">
+                                <i class="bi bi-grid-fill"></i> Umumiy
+                            </button>
+                            <button type="button" class="chip" data-category="work">
+                                <i class="bi bi-briefcase-fill"></i> Ish
+                            </button>
+                            <button type="button" class="chip" data-category="personal">
+                                <i class="bi bi-person-fill"></i> Shaxsiy
+                            </button>
+                            <button type="button" class="chip" data-category="study">
+                                <i class="bi bi-mortarboard-fill"></i> O'qish
+                            </button>
+                            <button type="button" class="chip" data-category="health">
+                                <i class="bi bi-heart-pulse-fill"></i> Salomatlik
+                            </button>
+                        </div>
+                    </div>
+                    <div class="option-group">
+                        <label class="option-label">Muhimlik</label>
+                        <div class="priority-chips" id="priority-chips">
+                            <button type="button" class="chip priority-low active" data-priority="low">
+                                <i class="bi bi-flag-fill"></i> Past
+                            </button>
+                            <button type="button" class="chip priority-medium" data-priority="medium">
+                                <i class="bi bi-flag-fill"></i> O'rta
+                            </button>
+                            <button type="button" class="chip priority-high" data-priority="high">
+                                <i class="bi bi-flag-fill"></i> Yuqori
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- ===== FILTER SECTION ===== -->
+        <section class="filter-section" id="filter-section">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all" id="filter-all">
+                    <i class="bi bi-inbox-fill"></i>
+                    Hammasi
+                    <span class="tab-count" id="count-all">0</span>
+                </button>
+                <button class="filter-tab" data-filter="active" id="filter-active">
+                    <i class="bi bi-circle"></i>
+                    Faol
+                    <span class="tab-count" id="count-active">0</span>
+                </button>
+                <button class="filter-tab" data-filter="completed" id="filter-completed">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Bajarilgan
+                    <span class="tab-count" id="count-completed">0</span>
+                </button>
+            </div>
+            
+            <div class="filter-actions">
+                <div class="search-wrapper" id="search-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="search-input" class="search-input" placeholder="Qidirish...">
+                </div>
+                <button class="btn-clear-completed" id="btn-clear-completed" title="Bajarilganlarni tozalash">
+                    <i class="bi bi-trash3"></i>
+                    <span>Tozalash</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== TODO LIST ===== -->
+        <section class="todo-list-section" id="todo-list-section">
+            <ul class="todo-list" id="todo-list">
+                <!-- Tasks will be rendered here -->
+            </ul>
+            
+            <!-- ===== EMPTY STATE ===== -->
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">
+                    <i class="bi bi-clipboard2-check"></i>
+                </div>
+                <h3>Hozircha vazifa yo'q</h3>
+                <p>Yangi vazifa qo'shib boshlang!</p>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="app-footer" id="app-footer">
+            <p>ToDo <span class="gradient-text">Pro</span> &copy; 2026 — MKH Dev</p>
+        </footer>
+    </div>
+
+    <!-- ============ TOAST NOTIFICATION ============ -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ============ EDIT MODAL ============ -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header-custom">
+                <h3><i class="bi bi-pencil-square"></i> Vazifani tahrirlash</h3>
+                <button class="modal-close" id="modal-close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="modal-body-custom">
+                <input type="text" id="edit-input" class="edit-input" placeholder="Vazifa matnini kiriting...">
+                <div class="modal-options">
+                    <div class="option-group">
+                        <label class="option-label">Kategoriya</label>
+                        <div class="category-chips" id="edit-category-chips">
+                            <button type="button" class="chip" data-category="all">
+                                <i class="bi bi-grid-fill"></i> Umumiy
+                            </button>
+                            <button type="button" class="chip" data-category="work">
+                                <i class="bi bi-briefcase-fill"></i> Ish
+                            </button>
+                            <button type="button" class="chip" data-category="personal">
+                                <i class="bi bi-person-fill"></i> Shaxsiy
+                            </button>
+                            <button type="button" class="chip" data-category="study">
+                                <i class="bi bi-mortarboard-fill"></i> O'qish
+                            </button>
+                            <button type="button" class="chip" data-category="health">
+                                <i class="bi bi-heart-pulse-fill"></i> Salomatlik
+                            </button>
+                        </div>
+                    </div>
+                    <div class="option-group">
+                        <label class="option-label">Muhimlik</label>
+                        <div class="priority-chips" id="edit-priority-chips">
+                            <button type="button" class="chip priority-low" data-priority="low">
+                                <i class="bi bi-flag-fill"></i> Past
+                            </button>
+                            <button type="button" class="chip priority-medium" data-priority="medium">
+                                <i class="bi bi-flag-fill"></i> O'rta
+                            </button>
+                            <button type="button" class="chip priority-high" data-priority="high">
+                                <i class="bi bi-flag-fill"></i> Yuqori
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer-custom">
+                <button class="btn-cancel" id="btn-cancel-edit">Bekor qilish</button>
+                <button class="btn-save" id="btn-save-edit">
+                    <i class="bi bi-check2"></i> Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ CONFIRM DELETE MODAL ============ -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-content glass-card confirm-modal">
+            <div class="confirm-icon">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <h3>Ishonchingiz komilmi?</h3>
+            <p id="confirm-message">Bu vazifa butunlay o'chiriladi.</p>
+            <div class="modal-footer-custom">
+                <button class="btn-cancel" id="btn-cancel-confirm">Yo'q</button>
+                <button class="btn-delete" id="btn-confirm-delete">
+                    <i class="bi bi-trash3"></i> Ha, o'chirish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="../Bootstrap5.3/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
